@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3a2448" />
+  <title>暮光摄影｜婚纱与人像定制</title>
+  <style>
+    :root { --ink:#281d30; --muted:#746a78; --violet:#7b4f94; --wine:#aa6472; --cream:#fff9f2; --line:#eaded6; --shadow:0 16px 36px rgba(66,40,55,.12); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--cream); font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; line-height:1.5; }
+    button, input { font:inherit; }
+    .shell { max-width:1080px; margin:auto; padding:0 18px; }
+    .hero { min-height:650px; color:#fffaf5; position:relative; overflow:hidden; background:linear-gradient(125deg, rgba(36,20,47,.94), rgba(94,50,82,.7)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85') center/cover; }
+    .hero:after { content:""; width:450px; height:450px; position:absolute; right:-170px; bottom:-180px; border-radius:50%; background:rgba(231,176,151,.25); filter:blur(3px); }
+    nav { height:76px; display:flex; align-items:center; justify-content:space-between; position:relative; z-index:1; }
+    .brand { font-size:18px; letter-spacing:.18em; font-weight:700; }
+    .brand small { display:block; font-size:9px; letter-spacing:.25em; font-weight:400; opacity:.8; }
+    nav a { color:inherit; text-decoration:none; font-size:14px; opacity:.9; }
+    .hero-copy { padding:86px 0 70px; max-width:650px; position:relative; z-index:1; }
+    .eyebrow { color:#f4c7af; letter-spacing:.16em; font-size:12px; font-weight:700; }
+    h1 { font-size:clamp(44px,8vw,86px); line-height:1.06; letter-spacing:.05em; margin:18px 0; font-family:Georgia,"Songti SC",serif; font-weight:500; }
+    .hero-copy p { max-width:450px; font-size:16px; color:#f1e6e7; margin:0 0 28px; }
+    .cta { border:0; border-radius:999px; padding:14px 23px; color:#3d273e; background:#fff6ee; cursor:pointer; font-weight:700; box-shadow:0 8px 24px rgba(0,0,0,.16); }
+    .cta:hover { transform:translateY(-2px); }
+    .trust { display:flex; gap:28px; margin-top:68px; font-size:13px; color:#f1dfe3; }
+    .trust strong { display:block; color:white; font-size:20px; }
+    section { padding:74px 0; }
+    .section-title { text-align:center; margin:0 auto 38px; max-width:650px; }
+    .section-title p { color:var(--muted); margin:9px 0 0; }
+    h2 { font-family:Georgia,"Songti SC",serif; letter-spacing:.08em; font-size:32px; font-weight:500; margin:0; }
+    .packages { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .package { background:white; border:1px solid var(--line); border-radius:18px; padding:25px; position:relative; }
+    .package.hot { border:2px solid #aa6472; transform:translateY(-8px); box-shadow:var(--shadow); }
+    .tag { position:absolute; top:-13px; right:18px; background:#aa6472; color:white; padding:5px 10px; border-radius:999px; font-size:12px; }
+    .package h3 { margin:0; font-size:20px; }
+    .price { margin:12px 0; color:#9c5365; font:500 32px Georgia,serif; }
+    .price small { font:14px "PingFang SC",sans-serif; }
+    .package ul { padding:0; margin:18px 0; list-style:none; color:var(--muted); font-size:14px; }
+    .package li { padding:6px 0; border-bottom:1px dashed #eee3dd; }
+    .select-package { background:transparent; border:1px solid #ae7b87; color:#8a4e60; padding:9px 15px; border-radius:9px; cursor:pointer; }
+    .calculator-wrap { background:#33223d; padding:10px; border-radius:26px; box-shadow:var(--shadow); }
+    .calculator { background:#fffdf9; border-radius:18px; display:grid; grid-template-columns:1.15fr .85fr; overflow:hidden; }
+    .builder { padding:34px; }
+    .quote-panel { color:white; background:linear-gradient(160deg,#7d516f,#3b263f); padding:34px; display:flex; flex-direction:column; }
+    .quote-panel h3 { margin:0; font:500 26px Georgia,"Songti SC",serif; }
+    .field { margin:22px 0; }
+    .field-label { display:flex; justify-content:space-between; margin-bottom:10px; font-size:14px; font-weight:700; }
+    .hint { color:var(--muted); font-weight:400; font-size:12px; }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; }
+    .pill { border:1px solid var(--line); border-radius:999px; padding:9px 13px; color:#564957; background:white; cursor:pointer; font-size:14px; }
+    .pill.active { background:#f7e9e6; border-color:#a96372; color:#7c3e50; font-weight:700; }
+    .counter { display:flex; align-items:center; gap:10px; }
+    .counter button { border:1px solid var(--line); background:white; color:#754e5d; width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:18px; }
+    .count { min-width:24px; text-align:center; font-weight:700; }
+    .summary { margin-top:auto; border-top:1px solid rgba(255,255,255,.25); padding-top:22px; }
+    .summary-row { display:flex; justify-content:space-between; color:#eadce5; font-size:13px; padding:5px 0; }
+    .total { display:flex; align-items:end; justify-content:space-between; margin:18px 0; }
+    .total strong { font:500 46px Georgia,serif; color:#fff4e8; }
+    .total small { color:#eadce5; }
+    .quote-panel .cta { width:100%; margin-top:3px; }
+    .sub-button { border:0; background:transparent; color:#f3d9d6; margin-top:15px; cursor:pointer; text-decoration:underline; font-size:13px; }
+    .gallery { display:grid; grid-template-columns:1.1fr .9fr .9fr; gap:14px; }
+    .photo { min-height:210px; border-radius:15px; background:center/cover; position:relative; overflow:hidden; }
+    .photo:first-child { min-height:438px; grid-row:span 2; }
+    .photo span { position:absolute; bottom:0; left:0; right:0; padding:40px 15px 14px; color:white; font-weight:700; background:linear-gradient(transparent,rgba(0,0,0,.65)); }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; text-align:center; }
+    .step-no { color:#a96372; font:30px Georgia,serif; }
+    .step h3 { margin:6px 0; }
+    .step p { margin:0; color:var(--muted); font-size:14px; }
+    footer { color:#e9dce0; background:#2d2035; text-align:center; padding:38px 18px; font-size:13px; }
+    footer strong { color:#fff7f2; letter-spacing:.12em; }
+    .toast { position:fixed; z-index:10; bottom:22px; left:50%; transform:translate(-50%,120px); background:#2f2236; color:white; padding:12px 16px; border-radius:999px; box-shadow:var(--shadow); font-size:14px; transition:transform .25s; }
+    .toast.show { transform:translate(-50%,0); }
+    @media (max-width:760px) { .hero { min-height:590px; } nav a { display:none; } .hero-copy { padding-top:65px; } .trust { margin-top:48px; gap:20px; } .packages,.steps { grid-template-columns:1fr; } .package.hot { transform:none; } .calculator { grid-template-columns:1fr; } .builder,.quote-panel { padding:25px 20px; } .quote-panel { min-height:310px; } .gallery { grid-template-columns:1fr 1fr; } .photo:first-child { grid-column:span 2; grid-row:auto; min-height:260px; } section { padding:55px 0; } h2 { font-size:27px; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <nav><div class="brand">暮光摄影<small>TWILIGHT STUDIO</small></div><a href="#quote">在线报价 · 预约拍摄</a></nav>
+      <div class="hero-copy">
+        <div class="eyebrow">把重要时刻，拍成会呼吸的故事</div>
+        <h1>每一束光<br>都有你的名字</h1>
+        <p>婚纱、情侣、亲子与个人写真。用自然的光线，留住不需要摆拍的真实心动。</p>
+        <button class="cta" onclick="document.querySelector('#quote').scrollIntoView()">立即试算我的专属方案</button>
+        <div class="trust"><div><strong>8 年</strong>专注人像拍摄</div><div><strong>2,600+</strong>客户的选择</div><div><strong>4.9 / 5</strong>真实好评</div></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell">
+      <div class="section-title"><h2>先选喜欢的拍摄方式</h2><p>所有套餐均含妆造、专业引导与线上精修交付。你也可以在下方自由组合。</p></div>
+      <div class="packages">
+        <article class="package"><h3>轻氧写真</h3><div class="price">¥699 <small>起</small></div><ul><li>1 位拍摄 · 60 分钟</li><li>1 套造型 · 8 张精修</li><li>市区自然光场景</li></ul><button class="select-package" onclick="pickPackage('portrait')">选择此方案</button></article>
+        <article class="package hot"><span class="tag">人气推荐</span><h3>心动双人</h3><div class="price">¥1,299 <small>起</small></div><ul><li>2 位拍摄 · 120 分钟</li><li>2 套造型 · 18 张精修</li><li>双人拍摄引导与花絮</li></ul><button class="select-package" onclick="pickPackage('couple')">选择此方案</button></article>
+        <article class="package"><h3>亲子时光</h3><div class="price">¥1,599 <small>起</small></div><ul><li>3–5 位拍摄 · 150 分钟</li><li>2 套造型 · 25 张精修</li><li>儿童互动道具与花絮</li></ul><button class="select-package" onclick="pickPackage('family')">选择此方案</button></article>
+      </div>
+    </section>
+
+    <section id="quote" class="shell">
+      <div class="section-title"><h2>定制你的拍摄方案</h2><p>这是预估报价。提交前可随时联系摄影师确认档期和最终细节。</p></div>
+      <div class="calculator-wrap"><div class="calculator">
+        <div class="builder">
+          <div class="field"><div class="field-label">拍摄类型 <span class="hint">选择一个</span></div><div class="pills" id="typePills"><button class="pill active" data-type="portrait">个人写真</button><button class="pill" data-type="couple">情侣 / 双人</button><button class="pill" data-type="family">亲子 / 家庭</button></div></div>
+          <div class="field"><div class="field-label">拍摄人数 <span class="hint">家庭照最多 5 人</span></div><div class="counter"><button onclick="change('people',-1)">−</button><span class="count" id="people">1</span><button onclick="change('people',1)">＋</button></div></div>
+          <div class="field"><div class="field-label">服装 / 造型套数</div><div class="pills" id="outfitPills"><button class="pill active" data-outfit="1">1 套</button><button class="pill" data-outfit="2">2 套</button><button class="pill" data-outfit="3">3 套</button></div></div>
+          <div class="field"><div class="field-label">精修照片数量</div><div class="pills" id="editPills"><button class="pill active" data-edit="8">8 张</button><button class="pill" data-edit="18">18 张</button><button class="pill" data-edit="30">30 张</button></div></div>
+          <div class="field"><div class="field-label">加急交付 <span class="hint">3 天内交付</span></div><div class="pills" id="rushPills"><button class="pill active" data-rush="0">不需要</button><button class="pill" data-rush="300">需要加急 +¥300</button></div></div>
+        </div>
+        <aside class="quote-panel"><h3>你的专属预算</h3><div class="summary" id="summary"></div><div class="total"><small>预估总价</small><strong id="total">¥699</strong></div><button class="cta" onclick="copyContact()">复制微信号，预约档期</button><button class="sub-button" onclick="copyQuote()">复制这份报价单</button></aside>
+      </div></div>
+    </section>
+
+    <section class="shell"><div class="section-title"><h2>喜欢真实，也喜欢仪式感</h2><p>以下图片为样品展示；正式交付时替换为摄影工作室自己的客户授权作品。</p></div><div class="gallery" id="gallery"></div></section>
+    <section class="shell"><div class="section-title"><h2>三步，完成预约</h2></div><div class="steps"><div class="step"><div class="step-no">01</div><h3>在线试算</h3><p>按人数、造型和精修数量组合你的预算。</p></div><div class="step"><div class="step-no">02</div><h3>确认档期</h3><p>复制微信号，告诉我们你想拍摄的日期与风格。</p></div><div class="step"><div class="step-no">03</div><h3>安心开拍</h3><p>摄影师提前沟通服装、妆造和拍摄流程。</p></div></div></section>
+  </main>
+  <footer><strong>暮光摄影</strong><br><span id="contactLine"></span><br><br>本页为可替换内容的演示版报价器。</footer><div class="toast" id="toast"></div>
+
+  <script>
+    // ===== 客户交付时，优先替换这里的品牌、联系方式、价格与图片 =====
+    const STUDIO = { name:'暮光摄影', wechat:'TwilightStudio_01', phone:'138-0000-0000', address:'上海市静安区 · 预约制工作室' };
+    const IMAGES = [
+      ['https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85','自然婚礼'],
+      ['https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85','城市肖像'],
+      ['https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=900&q=85','亲密日常'],
+      ['https://images.unsplash.com/photo-1519741347686-c1e331f4eea1?auto=format&fit=crop&w=900&q=85','温柔时光'],
+      ['https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85','家庭故事']
+    ];
+    const BASE = { portrait:699, couple:1299, family:1599 };
+    const LABEL = { portrait:'个人写真', couple:'情侣 / 双人', family:'亲子 / 家庭' };
+    const state = { type:'portrait', people:1, outfits:1, edits:8, rush:0 };
+    const money = value => '¥' + value.toLocaleString('zh-CN');
+
+    function price() {
+      let total = BASE[state.type];
+      const includedPeople = state.type === 'portrait' ? 1 : state.type === 'couple' ? 2 : 3;
+      const includedOutfits = state.type === 'portrait' ? 1 : 2;
+      const includedEdits = state.type === 'portrait' ? 8 : state.type === 'couple' ? 18 : 25;
+      total += Math.max(0,state.people-includedPeople) * 180;
+      total += Math.max(0,state.outfits-includedOutfits) * 220;
+      total += Math.max(0,state.edits-includedEdits) * 35;
+      total += state.rush;
+      return { total, includedPeople, includedOutfits, includedEdits };
+    }
+    function render() {
+      const p = price();
+      document.getElementById('people').textContent = state.people;
+      document.getElementById('total').textContent = money(p.total);
+      document.getElementById('summary').innerHTML = `<div class="summary-row"><span>${LABEL[state.type]}</span><span>${money(BASE[state.type])}</span></div><div class="summary-row"><span>${state.people} 人 · ${state.outfits} 套造型</span><span>${state.edits} 张精修</span></div><div class="summary-row"><span>${state.rush ? '加急交付' : '常规交付（10 天）'}</span><span>${state.rush ? '+ ' + money(state.rush) : '已包含'}</span></div>`;
+    }
+    function activate(group, selector, value, key) {
+      document.querySelectorAll(group + ' .pill').forEach(b => b.classList.toggle('active', b.dataset[selector] == value));
+      state[key] = selector === 'type' ? value : Number(value); render();
+    }
+    document.querySelectorAll('#typePills .pill').forEach(b => b.onclick = () => { state.people = b.dataset.type === 'portrait' ? 1 : b.dataset.type === 'couple' ? 2 : 3; activate('#typePills','type',b.dataset.type,'type'); });
+    document.querySelectorAll('#outfitPills .pill').forEach(b => b.onclick = () => activate('#outfitPills','outfit',b.dataset.outfit,'outfits'));
+    document.querySelectorAll('#editPills .pill').forEach(b => b.onclick = () => activate('#editPills','edit',b.dataset.edit,'edits'));
+    document.querySelectorAll('#rushPills .pill').forEach(b => b.onclick = () => activate('#rushPills','rush',b.dataset.rush,'rush'));
+    function change(key, amount) { const min=1, max=5; state[key] = Math.max(min,Math.min(max,state[key]+amount)); render(); }
+    function pickPackage(type) { state.type=type; state.people=type==='portrait'?1:type==='couple'?2:3; state.outfits=type==='portrait'?1:2; state.edits=type==='portrait'?8:type==='couple'?18:30; state.rush=0; document.querySelectorAll('#typePills .pill').forEach(b => b.classList.toggle('active',b.dataset.type===type)); document.querySelectorAll('#outfitPills .pill').forEach(b => b.classList.toggle('active',Number(b.dataset.outfit)===state.outfits)); document.querySelectorAll('#editPills .pill').forEach(b => b.classList.toggle('active',Number(b.dataset.edit)===state.edits)); document.querySelectorAll('#rushPills .pill').forEach(b => b.classList.toggle('active',Number(b.dataset.rush)===0)); document.querySelector('#quote').scrollIntoView(); render(); }
+    function toast(message) { const el=document.getElementById('toast'); el.textContent=message; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2600); }
+    async function copy(text, message) { try { await navigator.clipboard.writeText(text); toast(message); } catch { toast(text); } }
+    function copyContact() { copy(STUDIO.wechat, '微信号已复制：' + STUDIO.wechat); }
+    function copyQuote() { const p=price(); copy(`${STUDIO.name}｜拍摄方案\n类型：${LABEL[state.type]}\n人数：${state.people} 人｜造型：${state.outfits} 套｜精修：${state.edits} 张\n加急：${state.rush?'需要':'不需要'}\n预估报价：${money(p.total)}\n联系：${STUDIO.wechat}`, '报价单已复制，可直接发给客户'); }
+    document.getElementById('gallery').innerHTML = IMAGES.map(([url,caption]) => `<div class="photo" style="background-image:url('${url}')"><span>${caption}</span></div>`).join('');
+    document.getElementById('contactLine').textContent = `微信：${STUDIO.wechat} ｜ 电话：${STUDIO.phone} ｜ ${STUDIO.address}`;
+    render();
+  </script>
+</body>
+</html>
